@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Primary_Tab_Recommended_Statuses</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(Rank__c, &apos;Primary&apos;), NOT(ISBLANK(Recommended_Statuses__c)))</errorConditionFormula>
+    <errorDisplayField>Recommended_Statuses__c</errorDisplayField>
+    <errorMessage>Primary tabs cannot have recommended statuses</errorMessage>
+</ValidationRule>

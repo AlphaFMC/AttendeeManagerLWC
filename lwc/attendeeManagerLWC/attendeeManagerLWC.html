@@ -1,0 +1,330 @@
+<template>
+    <div class="slds-modal__container ">
+        <div>
+            <template lwc:if={isLoading}>
+                <lightning-spinner variant="brand" size="large"></lightning-spinner>
+            </template>
+        </div>
+        <div class="header slds-grid">
+            <div class="slds-col slds-size_5-of-6">
+                <div class="pill-bar" lwc:if={anyFilters}>
+                    <lightning-icon icon-name="utility:filterList" size="xx-small" class="filter-icon"></lightning-icon>
+                    <template for:each={filterPills} for:item="pill">
+                            <div key={pill.id} data-tileid={pill.id} class="pill-bar-pill slds-m-left_xx-small">
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-formatted-rich-text
+                                        value={pill.title}>
+                                    </lightning-formatted-rich-text>
+                                </div>
+                                <div>
+                                    <lightning-formatted-rich-text
+                                        value={pill.value}>
+                                    </lightning-formatted-rich-text>
+                                </div>
+                                <div class="remove-filter-icon"  data-tileid={pill.id} onclick={handleFilterRemoval}>
+                                    <lightning-icon icon-name="utility:close" size="xx-small"></lightning-icon>
+                                </div>
+                            </div>
+                    </template>
+                </div>
+                
+            </div>
+            <div class="slds-size_1-of-6 slds-col menu-container">
+                <div class="menu-bar slds-grid slds-grid_align-end">
+                    <div class="menu-cta filter-cta slds-grid slds-grid_align-center slds-grid_vertical-align-center" onclick={toggleFilterDropdown}>
+                            <lightning-icon icon-name="utility:filterList" size="xx-small"></lightning-icon>
+                            <!--<lightning-icon icon-name="utility:filterList" variant="inverse" size="medium"></lightning-icon>-->
+                    </div>
+                    <div class="menu-cta settings-cta slds-grid slds-grid_align-center slds-grid_vertical-align-center" onclick={toggleSettingsDropdown}>
+                            <lightning-icon icon-name="utility:settings" size="x-small"></lightning-icon>
+                    </div>
+                    <div class="menu-cta info-cta slds-grid slds-grid_align-center slds-grid_vertical-align-center" onclick={toggleInfoDropdown}>
+                            <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+                    </div>
+                    <div class="menu-cta refresh-cta slds-grid slds-grid_align-center slds-grid_vertical-align-center" onclick={handleRefresh}>
+                            <lightning-icon icon-name="utility:refresh" size="x-small"></lightning-icon>
+                    </div>
+                </div>
+                <div class="filters-dropdown slds-p-around_large slds-size_1-of-1" lwc:if={showFilterDropdown}>
+                    <div class="status-filter slds-p-bottom_small slds-border_bottom">
+                        <div>
+                            <lightning-formatted-rich-text
+                                value={statusFilterRichText}>
+                            </lightning-formatted-rich-text>
+                        </div>
+                        <div lwc:if={isStatusFilterOpen}>
+                            <a onclick={toggleStatusFilter}>Done</a>
+                        </div>
+                        <div lwc:else>
+                            <a onclick={toggleStatusFilter}>Change</a>
+                        </div>
+                        <div lwc:if={isStatusFilterOpen}>
+                            <lightning-dual-listbox
+                                name="Statuses"
+                                label="Select statuses"
+                                source-label="Available"
+                                selected-label="Selected"
+                                field-level-help="Select statuses to filter for"
+                                value={selectedStatusFilters}
+                                options={statusFilterValues}
+                                onchange={handleStatusFilterChange}
+                            ></lightning-dual-listbox>
+                        </div>
+                    </div>
+                    <div class="slds-size_1-of-1 slds-grid_vertical slds-grid slds-gutters_xx-small slds-p-right_medium align-end">
+                        <template for:each={textFilterFields} for:item="textFilter">
+                            <div key={textFilter.apiName} class="slds-size_1-of-1 slds-col slds-p-bottom_xx-small">
+                                <lightning-input data-filterid={textFilter.apiName} type="text" class="like-filter" label={textFilter.label} onchange={handleTextSearch} value={textFilter.value}></lightning-input>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="slds-size_1-of-1 slds-grid slds-grid_vertical slds-gutters_xx-small slds-p-right_medium align-end">
+                        <template for:each={multiselectFilterFields} for:item="multiselectFilter">
+                            <div key={multiselectFilter.apiName} class="slds-size_1-of-1 slds-col slds-p-bottom_xx-small">
+                                <lightning-checkbox-group
+                                    data-filterid={multiselectFilter.apiName}
+                                    label={multiselectFilter.label}
+                                    options={multiselectFilter.options}
+                                    value={multiselectFilter.values}
+                                    onchange={multiselectFilterChange}
+                                >
+                                </lightning-checkbox-group>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                <div data-space="spacer" class="spacer"></div>
+            </div>
+        </div>
+        <div>
+            <!--CUSTOM TABSET-->
+            <div class="att-man-tabs">
+                <!--Primary Tabset Loop-->
+                <div class="tabset-wrapper slds-m-bottom_small">
+                    <ul class="primary-tabset">
+                        <template for:each={primaryTabsData} for:item="tab">
+                            <li key={tab.tabId} data-tabid={tab.tabId} onclick={handleActiveTab} class="slds-p-right_x-small">
+                                <div class="tab-container slds-grid slds-grid_vertical" >
+                                    <div class="slds-col slds-grid slds-gutters_xx-small slds-grid_vertical-align-center slds-p-top_small slds-p-horizontal_medium">
+                                        <div class="slds-col">
+                                            <p class="primary-tab-title">{tab.tabTitle}</p>
+                                        </div>
+                                        <div class="slds-col pill-container">
+                                            <div class="slds-grid">
+                                                <template lwc:if={tab.showPills}>
+                                                    <!--Public Group Pill-->
+                                                    <template lwc:if={tab.showGroupPill}>
+                                                        <div class="slds-col slds-gutters_xxx-small">
+                                                            <div class="slds-grid slds-gutters_xxx-small slds-grid_vertical-align-center slds-text-body_regular slds-p-vertical_xx-small slds-p-horizontal_x-small pill fyPill">
+                                                                <div class="slds-col">
+                                                                    <lightning-icon icon-name="utility:notification" variant="inverse" size="x-small"> </lightning-icon>
+                                                                </div>
+                                                                <div class="slds-col">
+                                                                    <p>{tab.pillPGValue}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </template>
+                                                    <!--Public Group Pill-->
+                                                    <!--Total Pill-->
+                                                    <template lwc:if={tab.showNonPGPill}>
+                                                        <div class="slds-col">
+                                                            <div class="slds-text-body_regular slds-p-vertical_xx-small slds-p-horizontal_small pill">
+                                                                <div>
+                                                                    <p>{tab.pillTotalValue}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </template>
+                                                    <!--Total Pill-->
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-col slds-p-top_x-small tab-indicator-container">
+                                        <div class="slds-grid slds-grid_vertical-align-center slds-align_absolute-center tab-indicator-inner">
+                                            <div class="slds-col tab-indicator"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                    <div class="tabset-indicator"></div>
+                </div>
+                <!--Primary Tabset Loop-->
+                <!--Secondary Tabset Loop-->
+                <div class="tabset-wrapper">
+                    <ul class="secondary-tabset">
+                        <template for:each={secondaryTabsData} for:item="tab">
+                            <li key={tab.tabId} data-tabid={tab.tabId} onclick={handleActiveTab} class="slds-p-right_x-small">
+                                <div class="tab-container slds-grid slds-grid_vertical" >
+                                    <div class="slds-col slds-grid slds-gutters_xx-small slds-grid_vertical-align-center slds-p-top_small slds-p-horizontal_medium">
+                                        <div class="slds-col">
+                                            <p class="secondary-tab-title">{tab.tabTitle}</p>
+                                        </div>
+                                        <div class="slds-col pill-container">
+                                            <div class="slds-grid">
+                                                <!--Public Group Pill-->
+                                                <template lwc:if={tab.showGroupPill}>
+                                                    <div class="slds-col slds-gutters_xxx-small">
+                                                        <div class="slds-grid slds-gutters_xxx-small slds-grid_vertical-align-center slds-text-body_regular slds-p-vertical_xx-small slds-p-horizontal_x-small pill fyPill">
+                                                            <div class="slds-col">
+                                                                <lightning-icon icon-name="utility:notification" variant="inverse" size="x-small"> </lightning-icon>
+                                                            </div>
+                                                            <div class="slds-col">
+                                                                <p>{tab.pillPGValue}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                                <!--Public Group Pill-->
+                                                <!--Total Pill-->
+                                                <template lwc:if={tab.showNonPGPill}>
+                                                    <div class="slds-col">
+                                                        <div class="slds-text-body_regular slds-p-vertical_xx-small slds-p-horizontal_small pill">
+                                                            <div>
+                                                                <p>{tab.pillTotalValue}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                                <!--Total Pill-->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-col slds-p-top_x-small tab-indicator-container">
+                                        <div class="slds-grid slds-grid_vertical-align-center slds-align_absolute-center tab-indicator-inner">
+                                            <div class="slds-col tab-indicator"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                    <div class="tabset-indicator"></div>
+                </div>
+                <!--Secondary Tabset Loop-->
+            </div>
+            <!--CUSTOM TABSET-->
+            <div class="">
+                <c-custom-datatable
+                    object-name="CampaignMember"
+                    related-field="campaignId"
+                    record-id={recordId}
+                    columns={columns}
+                    filters={filters}
+                    like-filters={likeFilters}
+                    limit={limit}
+                    pagination-on={paginationSetting}
+                    onloading={handleDTLoading}
+                    onrendered={handleDTRender}
+                    onloaddone={handleDTLoadDone}
+                    ondelete={handleDeleteConfirmation}
+                    onrowselection={handleRowSelection}>
+                </c-custom-datatable>
+            </div>
+            <div class="update slds-size_12-of-12 slds-grid slds-wrap slds-p-bottom_small">
+                <div class="quick-action-container slds-grid">
+                    <!--
+                    <div class="quick-action-cta quick-action-cta-blue slds-m-right_small slds-grid">
+                        <div class="slds-p-right_xx-small">Host Approve</div>
+                        <lightning-icon icon-name="utility:chevronup" size="xx-small"></lightning-icon>
+                    </div>
+                    <div class="quick-action-cta quick-action-cta-red slds-m-right_small">
+                        Host Reject
+                    </div>
+                    <-->
+                </div>
+                <div class="updates-pill-bar pill-bar">
+                    <div class="slds-grid">
+                        <!--Update pills-->
+                        <div lwc:if={anyUpdates} class="slds-grid">
+                            <template for:each={updatePills} for:item="pill">
+                                <div key={pill.id} data-pillid={pill.id} class="pill-bar-pill slds-m-right_xx-small slds-col">
+                                    <div class="slds-p-right_xx-small">
+                                        <lightning-formatted-rich-text
+                                            value={pill.title}>
+                                        </lightning-formatted-rich-text>
+                                    </div>
+                                    <div>
+                                        <lightning-formatted-rich-text
+                                            value={pill.value}>
+                                        </lightning-formatted-rich-text>
+                                    </div>
+                                    <div class="remove-filter-icon"  data-pillid={pill.id} onclick={handleUpdateRemoval}>
+                                        <lightning-icon icon-name="utility:close" size="xx-small"></lightning-icon>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                        <!--Updates CTA-->
+                        <div class="add-updates-cta slds-grid slds-grid_align-center slds-grid_vertical-align-center" onclick={toggleUpdatesDropdown}>
+                            <div class="slds-col">
+                                <lightning-icon icon-name="utility:new" size="small" class="add-update-cta"></lightning-icon>
+                            </div>
+                        </div>
+                        <!--Updates Dropdown-->
+                        <div class="updates-dropdown slds-p-around_large slds-size_1-of-1" lwc:if={showUpdateDropdown}>
+                            <div class="status-filter slds-p-bottom_small slds-border_bottom">
+                                <div>
+                                    <lightning-formatted-rich-text
+                                        value={statusUpdateRichText}>
+                                    </lightning-formatted-rich-text>
+                                </div>
+                                <div lwc:if={isStatusUpdateOpen}>
+                                    <a onclick={toggleUpdateFilter}>Done</a>
+                                </div>
+                                <div lwc:else>
+                                    <a onclick={toggleUpdateFilter}>Change Status</a>
+                                </div>
+                                <div lwc:if={isStatusUpdateOpen}>
+                                    <div class="slds-p-right_medium">
+                                        <lightning-input 
+                                            type="toggle" 
+                                            class="status-toggle"
+                                            checked="true"
+                                            label="Recommended Statuses"
+                                            onchange={handleStatusToggle}
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-p-right_medium">
+                                        <lightning-combobox
+                                            name="updatestatus"
+                                            label={statusComboboxLabel}
+                                            placeholder="Select new status"
+                                            value={updatedStatusValue}
+                                            onchange={handleStatusComboboxChange}
+                                            options={statusComboboxOptions}
+                                        ></lightning-combobox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <lightning-textarea 
+                                    name="Comments" 
+                                    label="Enter comments for updated Campaign Members"
+                                    onchange={handleCommentUpdateChange}
+                                    value={updatedCompCommentsValue}
+                                ></lightning-textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-size_2-of-10">
+                        <!-- <lightning-button 
+                            variant="brand"
+                            disabled={updateDisabled}
+                            label="Update Attendees" 
+                            onclick={handleAttendeeUpdate}
+                        ></lightning-button> -->
+                        <div class="update-cta" onclick={handleAttendeeUpdate}>
+                            <lightning-formatted-rich-text
+                                value={updateCtaText}>
+                            </lightning-formatted-rich-text>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

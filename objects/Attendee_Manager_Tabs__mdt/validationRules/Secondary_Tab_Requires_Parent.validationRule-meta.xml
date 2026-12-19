@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Secondary_Tab_Requires_Parent</fullName>
+    <active>true</active>
+    <description>Secondary tabs require Parent Tab Id</description>
+    <errorConditionFormula>AND(ISPICKVAL(Rank__c,  &apos;Secondary&apos;), ISBLANK(Parent_Tab_Id__c))</errorConditionFormula>
+    <errorDisplayField>Parent_Tab_Id__c</errorDisplayField>
+    <errorMessage>Secondary tabs require Parent Tab Id</errorMessage>
+</ValidationRule>

@@ -1,0 +1,103 @@
+@media (max-width: 800px) {
+    .dt-container {
+        width: 100%;
+    }
+}
+
+lightning-datatable div.dt-outer-container {
+    border-radius: 6px 6px 0 0;
+    overflow: hidden;
+}
+
+.dt-container {
+    height: 465px;
+    /*height: 555px; (large screens)*/
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid #e6dede;
+}
+
+.pagination-arrow {
+    height: 40px;
+    width: 50px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    /*box-shadow: rgba(0, 0, 0, .25) 0px 2px 5px;*/
+    background-color: #00aaff;
+}
+
+.left-arrow-container .pagination-arrow {
+    /*background: linear-gradient(84deg, rgba(187, 240, 215, 1) 0%, rgba(29, 201, 253, 1) 0%, rgba(25, 129, 247, 1) 40%);*/
+    /*background: linear-gradient(84deg, rgba(187, 240, 215, 1) 0%, rgba(29, 201, 253, 1) 0%, rgba(36, 138, 255, 1) 40%);*/
+    /*background: linear-gradient(84deg, rgba(0, 202, 157, .5) 0%, rgba(29, 201, 253, 1) 25%, rgba(36, 138, 255, 1) 70%);*/
+    background: linear-gradient(84deg, rgba(0, 202, 157, 1) 5%, rgba(36, 138, 255, 1) 50%);
+    box-shadow: rgba(0, 0, 0, .20) 2px 0px 5px;
+}
+
+.right-arrow-container .pagination-arrow {
+    /*background: linear-gradient(275deg, rgba(187, 240, 215, 1) 0%, rgba(29, 201, 253, 1) 0%, rgba(25, 129, 247, 1) 40%);*/
+    /*background: linear-gradient(275deg, rgba(187, 240, 215, 1) 0%, rgba(29, 201, 253, 1) 0%, rgba(36, 138, 255, 1) 40%);*/
+    /*background: linear-gradient(275deg, rgba(0, 202, 157, .5) 0%, rgba(29, 201, 253, 1) 25%, rgba(36, 138, 255, 1) 70%);*/
+    background: linear-gradient(275deg, rgba(0, 202, 157, 1) 5%, rgba(36, 138, 255, 1) 50%);
+    box-shadow: rgba(0, 0, 0, .20) -2px 0px 5px;
+}
+
+.pagination-arrow:active {
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 0px 0px !important;
+    transition: box-shadow 100ms !important;
+}
+
+.inactive {
+    cursor: default;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 0px 0px !important;
+    background: none !important;
+    /*background-color: #6accfc;*/
+    /*background-color: #49c2fc !important;*/
+}
+
+.pagination-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pagination-info lightning-input {
+    position: relative;
+    top: -7px;
+}
+
+.pagination-info .slds-has-error .slds-form-element__help {
+    display: none;
+}
+
+.left-arrow-container {
+    display: flex;
+    justify-content: left;
+    padding-top: 10px;
+}
+
+.right-arrow-container {
+    display: flex;
+    justify-content: right;
+    padding-top: 10px;
+}
+
+.select-all-container {
+    display: flex;
+}
+
+.count-container {
+    align-items: center;
+    width: fit-content;
+    flex: none;
+    padding-top: 2px;
+}
+
+.delete-container {
+    align-items: center;
+    width: 25px;
+    flex: none;
+}

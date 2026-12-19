@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Primary_Tab_Status_Filter</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(Rank__c, &apos;Primary&apos;), NOT(ISBLANK(Status_Values__c)))</errorConditionFormula>
+    <errorDisplayField>Status_Values__c</errorDisplayField>
+    <errorMessage>Primary tabs cannot have Status filter values</errorMessage>
+</ValidationRule>

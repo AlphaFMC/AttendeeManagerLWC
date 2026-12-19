@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Secondary_Tab_Requires_Status_Filter</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(Rank__c, &apos;Secondary&apos;), ISBLANK(Status_Values__c))</errorConditionFormula>
+    <errorDisplayField>Status_Values__c</errorDisplayField>
+    <errorMessage>Secondary tabs require Status filter values</errorMessage>
+</ValidationRule>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Primary_Tab_Parent_Id</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(Rank__c, &apos;Primary&apos;), NOT(ISBLANK(Parent_Tab_Id__c)))</errorConditionFormula>
+    <errorDisplayField>Parent_Tab_Id__c</errorDisplayField>
+    <errorMessage>Primary tabs cannot have parent tab Id</errorMessage>
+</ValidationRule>

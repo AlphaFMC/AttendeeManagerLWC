@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Filter_type_required</fullName>
+    <active>true</active>
+    <description>Filter type is required for filterable fields</description>
+    <errorConditionFormula>AND(Filterable__c, ISPICKVAL(Filter_Type__c, &apos;&apos;))</errorConditionFormula>
+    <errorDisplayField>Filter_Type__c</errorDisplayField>
+    <errorMessage>Filter type is required for filterable fields</errorMessage>
+</ValidationRule>

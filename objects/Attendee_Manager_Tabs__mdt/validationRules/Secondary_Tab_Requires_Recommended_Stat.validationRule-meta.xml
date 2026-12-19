@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Secondary_Tab_Requires_Recommended_Stat</fullName>
+    <active>true</active>
+    <description>Secondary tabs require at least one Recommended Status</description>
+    <errorConditionFormula>AND(ISPICKVAL(Rank__c, &apos;Secondary&apos;), ISBLANK(Recommended_Statuses__c))</errorConditionFormula>
+    <errorDisplayField>Recommended_Statuses__c</errorDisplayField>
+    <errorMessage>Secondary tabs require at least one Recommended Status</errorMessage>
+</ValidationRule>

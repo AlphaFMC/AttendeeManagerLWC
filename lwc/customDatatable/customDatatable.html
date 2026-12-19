@@ -1,0 +1,80 @@
+<template>
+    <lightning-card>
+        <div class="slds-grid info-section slds-p-bottom_small">
+            
+            <!--
+            <div class="slds-col slds-size_4-of-12 slds-text-align_left selected-count">
+                Selected: {selectedCount}
+            </div>
+            -->
+            <div class="slds-col slds-size_6-of-12 slds-grid select-all-container">
+                <div class="slds-col slds-grow-none slds-grid_align-left slds-text-align_left">
+                    <lightning-input 
+                        type="checkbox" 
+                        label={selectDeselectText} 
+                        onchange={handleSelectDeselectAll}
+                        checked={selectAllBool}>
+                    </lightning-input>
+                    <!--
+                    <lightning-input 
+                        type="checkbox" 
+                        label={selectDeselectText} 
+                        onchange={handleSelectDeselectAll}
+                        checked={selectAllBool}>
+                    </lightning-input>
+                -->
+                </div>
+            </div>
+            <div class="slds-col slds-size_6-of-12 slds-grid slds-grid_align-end">
+                <div lwc:if={anySelected} class="slds-col delete-container">
+                    <lightning-icon icon-name="utility:delete" size="xx-small" onclick={handleDelete}></lightning-icon>
+                </div>
+                <div class="slds-text-align_right count-container slds-col">
+                    <div>
+                        Selected: {selectedCount}   |   Total: {totalCount}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="dt-container">
+            <lightning-datatable
+                data={records}
+                columns={columns}
+                key-field="Id"
+                selected-rows={selectedRows}
+                onrowselection={handleRowSelection}
+                sorted-by={sortedBy}
+                sorted-direction={sortDirection}
+                onsort={handleSort}
+                onsave={handleSave}
+                draft-values={draftValues}
+                class="slds-max-medium-table_stacked">
+            </lightning-datatable>
+        </div>
+        <div if:true={paginationOn} class="slds-grid">
+            <div class="slds-col left-arrow-container">
+                <div lwc:ref="previous" class="pagination-arrow prev-arrow" onclick={handlePreviousPage}>
+                    <lightning-icon icon-name="utility:chevronleft" variant="inverse" size="x-small"> </lightning-icon>
+                </div>
+            </div>
+            <div class="pagination-info">
+                <div><p>Page</p></div>
+                <div class="slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input 
+                        type="number" 
+                        min="1" 
+                        max={pageTotal} 
+                        value={pageNumber} 
+                        oncommit={handleJumpToPage}
+                    ></lightning-input>
+                </div>
+                <div><p>of {pageTotal}</p></div>
+            </div>
+            <div class="slds-col right-arrow-container">
+                <div lwc:ref="next" class="pagination-arrow next-arrow" onclick={handleNextPage}>
+                    <lightning-icon icon-name="utility:chevronright" variant="inverse" size="x-small"> </lightning-icon>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>
