@@ -106,7 +106,6 @@ export default class AttendeeManagerLWC extends LightningElement {
     updateOptions = {};
 
     //Maps field labels for update pills
-    //:::FIX:::
     updateFieldsLabels = {
         Status: "Status",
         Compliance_Comments__c: "Compliance Comments"
@@ -290,7 +289,6 @@ export default class AttendeeManagerLWC extends LightningElement {
         let newTileArray = [];
         for(const field of this.fields) {
             if(!field.filterable) continue;
-            //:::FIX:::
             newTileArray.push({
                 id: `${field.apiName === 'RM_Primary_from_Entity__r_Name' ? 'RM_Primary_from_Entity__r.Name':field.apiName}`,
                 title: `<strong>${field.shortLabel === '' ? field.label : field.shortLabel}: </strong>`,
@@ -815,7 +813,6 @@ export default class AttendeeManagerLWC extends LightningElement {
     }
 
     //Called when filter tile is closed
-    //:::FIX:::
     handleFilterRemoval(event) {
         console.log('Removing filter 2: '+JSON.stringify(event?.currentTarget?.dataset));
         let removedFilter = event?.currentTarget?.dataset?.tileid;
@@ -836,7 +833,6 @@ export default class AttendeeManagerLWC extends LightningElement {
         this.updateFilterTiles(removedFilter, '');
     }
 
-    //:::FIX:::
     handleUpdateRemoval(event) {
         console.log('Removing update: '+JSON.stringify(event?.currentTarget?.dataset));
         let removedUpdate = event?.currentTarget?.dataset?.pillid;
@@ -847,7 +843,6 @@ export default class AttendeeManagerLWC extends LightningElement {
     }
 
     //When "Status" filter is changed...
-    //:::FIX:::
     handleStatusFilterChange(event) {
         console.log('Handling status filter change...');
         const newValue = String(event?.detail?.value);
@@ -948,7 +943,6 @@ export default class AttendeeManagerLWC extends LightningElement {
     //Used by string based filters (searching by name, email)
     //Give field to query and string value
     updateLikeFilter(field, value) {
-        //:::FIX:::
         let filterFieldFound = false;
         for(const filterField of this.textFilterFields) {
             if(filterField.apiName != field) continue;
@@ -1000,7 +994,6 @@ export default class AttendeeManagerLWC extends LightningElement {
  
     //::::::Toggle Methods::::::
     //Toggles hide/show the status dual listbox filter
-    // :::FIX:::
     toggleStatusFilter() {
         this.isStatusFilterOpen = this.isStatusFilterOpen ? false : true;
         console.log('toggleStatusFilter selected statuses: '+this.selectedStatusFilters)
